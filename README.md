@@ -19,16 +19,16 @@ but the clipboard button needs a secure context (`localhost` or HTTPS).
 
 ## Deploy
 
-The page uses relative asset paths, so it can live at a domain root or in a
-subdirectory. For GitHub Pages:
+Live at <https://hemil2005.github.io/ko3-site/>. Pushing to `main` publishes the
+page with the workflow in `.github/workflows/pages.yml`, which uploads
+`index.html` and `assets/` as the Pages artifact.
 
-1. Push this repository to GitHub.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The workflow in `.github/workflows/pages.yml` publishes `index.html` and
-   `assets/` on every push to `main`.
+First-time setup for a new repository: create it, then **Settings → Pages →
+Build and deployment → Source: GitHub Actions**.
 
-The `og:image` meta tag is relative for portability. When a public URL exists,
-make it absolute in `index.html` so social scrapers can fetch it.
+The page uses relative asset paths, so it can also live at a domain root or in
+a subdirectory. `og:image` is absolute and points at the Pages URL; update it if
+the site moves to another domain.
 
 ## Files
 
