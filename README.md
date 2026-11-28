@@ -42,6 +42,7 @@ assets/plates/          three-tone reductions of those captures
 assets/fonts/           Silkscreen, Literata, Departure Mono (self-hosted)
 assets/og.png           the social card
 tools/og.html           the reproducible source of the social card
+tools/sync-release.py   rewrites the release name and size before a deploy
 PRODUCT.md              product truth
 DESIGN.md               the site's design system, written from the build
 PROVENANCE.md           where every shipping raster came from
@@ -49,16 +50,19 @@ PROVENANCE.md           where every shipping raster came from
 
 ## Updating the release
 
-Update these together when a new plugin version ships:
+`tools/sync-release.py` runs before every deploy. It reads the plugin's
+`releases/latest/download/manifest.json`, then rewrites the version in the
+masthead and both download bars, the zip filename and the size. The Pages
+workflow runs it on every push and once a day, so a new stable plugin release
+reaches the page without a site commit. `releases/latest` skips prereleases; a
+failed fetch keeps the committed values, which therefore stay as the fallback.
 
-- `index.html`: the version in the masthead, hero CTA, install step and the
-  `Download` labels.
-- The release filename and size in the install step.
-- `README.md` if the folder layout changes.
+To sync by hand, run `python3 tools/sync-release.py`.
 
-The screenshots are from the plugin's `screenshots/` folder. To refresh them,
-copy the new 600 × 800 captures into `assets/screens/` and re-run the three-tone
-conversion described in `PROVENANCE.md`.
+The screenshots are still manual: copy the plugin's new 600 × 800 captures into
+`assets/screens/` and re-run the three-tone conversion described in
+`PROVENANCE.md`. The masthead dateline is not stored in the page: the browser
+sets it from the visitor's clock.
 
 ## Licence and credits
 

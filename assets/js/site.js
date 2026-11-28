@@ -3,6 +3,18 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* The front page is dated today -------------------------------------- */
+
+  var today = document.querySelector("[data-today]");
+  if (today) {
+    var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var months = ["January", "February", "March", "April", "May", "June", "July",
+      "August", "September", "October", "November", "December"];
+    var now = new Date();
+    today.textContent = days[now.getDay()] + ", " + now.getDate() + " " +
+      months[now.getMonth()] + " " + now.getFullYear();
+  }
+
   /* The device plates -------------------------------------------------- */
 
   var screens = [

@@ -1247,6 +1247,11 @@ strong {
   border-top: 1px solid #606060;
 }
 
+/* An odd count would leave the last rule half-drawn; let that cell close it. */
+.limits__grid > .limit:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .limit {
   padding: 20px 0 22px;
   border-bottom: 1px solid #606060;
@@ -1257,6 +1262,17 @@ strong {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   margin-bottom: 6px;
+}
+
+.wip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 4px;
+  border: 1px solid currentColor;
+  font: 400 8px/1.4 var(--f-data);
+  letter-spacing: 0.08em;
+  vertical-align: 2px;
+  white-space: nowrap;
 }
 
 .limit p {
