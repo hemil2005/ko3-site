@@ -1,0 +1,12 @@
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Working material: review captures, comps and build state.
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/cache/
+.impeccable/*.local.json
+
+.impeccable/detect*.json

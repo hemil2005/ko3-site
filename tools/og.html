@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "Silkscreen";
+    src: url("../assets/fonts/Silkscreen-700.woff2") format("woff2");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "Literata";
+    src: url("../assets/fonts/Literata-400.woff2") format("woff2");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Departure Mono";
+    src: url("../assets/fonts/DepartureMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; background: #fff; color: #000; }
+  body {
+    font-family: "Literata", Georgia, serif;
+    border: 2px solid #000;
+    padding: 34px 40px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; font: 400 12px/1.4 "Departure Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+  .top span:last-child { text-align: right; }
+  .mid { display: grid; grid-template-columns: 1fr 310px; gap: 40px; align-items: center; margin-top: 6px; }
+  h1 { margin: 0 0 20px; font: 700 76px/.92 "Silkscreen", monospace; letter-spacing: -.015em; text-transform: uppercase; }
+  .sub { margin: 0; font-size: 24px; line-height: 1.4; max-width: 24ch; }
+  .device { width: 290px; padding: 8px; background: #000; border-radius: 6px; margin-left: auto; }
+  .device img { display: block; width: 100%; height: auto; background: #fff; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #000; padding-top: 12px; font: 400 13px/1.4 "Departure Mono", monospace; letter-spacing: .05em; }
+  .stamp { display: flex; align-items: center; gap: 8px; font: 700 18px/1 "Silkscreen", monospace; }
+  .dither { height: 8px; background-color: #fff; background-image: url("../assets/dither.svg"); background-size: 4px 4px; border: 1px solid #000; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span>KO3 · an unofficial AO3 client for KOReader</span>
+    <span>v1.9.1 · free · AGPL-3.0</span>
+  </div>
+
+  <div class="mid">
+    <div>
+      <h1>The Archive,<br>bound for<br>e-ink.</h1>
+      <p class="sub">Browse, filter and read AO3 on the e-reader you already own. No WebView. No tabs.</p>
+    </div>
+    <div class="device">
+      <img src="../assets/screens/02-home.png" width="600" height="800" alt="">
+    </div>
+  </div>
+
+  <div>
+    <div class="bottom">
+      <span class="stamp">KO3</span>
+      <span>77,535 fandoms · 600 × 800 · github.com/hemil2005/KO3</span>
+    </div>
+    <div class="dither"></div>
+  </div>
+</body>
+</html>
