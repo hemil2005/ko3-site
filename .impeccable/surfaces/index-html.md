@@ -15,10 +15,12 @@ KOReader. They have heard about KO3 and need to decide, see it working, and
 install it from a phone or laptop. The page must also work for a reader who has
 never installed a KOReader plugin.
 
-**Action:** download the v1.9.2 zip from GitHub Releases; the secondary path is
-the four-step install. Proof: eight real 600 × 800 emulator captures on the page, the
-77,535-fandom shipped index, v1.9.2 release facts (2.9 MB, 552 offline tests),
-and stated limits. No testimonials, star counts or invented benchmarks.
+**Action:** download the current release from GitHub Releases, or install it
+through Storefront; the four-step zip install remains for readers without
+Storefront. Proof: eight real 600 × 800 emulator captures, nine real Kindle
+captures of the Storefront install, the 77,535-fandom shipped index, v1.9.2
+release facts (2.9 MB, 552 offline tests), and stated limits. No testimonials,
+star counts or invented benchmarks.
 
 **Constraints:** static HTML/CSS/JS only, no build step and no third-party
 runtime; self-hosted fonts and images; monochrome only; British spelling to
@@ -37,16 +39,16 @@ a colophon. The ASCII fandom field and the e-ink full-refresh flicker are the
 material, not decoration.
 
 STORY: In one viewport a reader understands that KO3 puts AO3 on the e-reader
-they already own, with no browser; they see the real screens, download v1.9.2,
-install it in four steps, and trust it because the limits are stated before the
+they already own, with no browser; they see the real screens, choose Storefront
+or the zip, install it, and trust it because the limits are stated before the
 footer.
 
 FIRST VIEWPORT: A masthead with a giant KO3 wordmark and a dateline; the
 full-width headline "THE ARCHIVE, BOUND FOR E-INK."; below it three columns —
-lead copy and the single inverted Download bar on the left, the 600 × 800 device
-plate centred on a live ASCII fandom field with five plate tabs, and "In this
-issue" plus the spec record on the right. The device carries its emulator
-credit beneath it.
+lead copy with the inverted Download bar and the outlined Storefront bar on the
+left, the 600 × 800 device plate centred on a live ASCII fandom field with five
+plate tabs, and "In this issue" plus the spec record on the right. The device
+carries its emulator credit beneath it.
 
 FORM: Pinned by the requester: "A 600×800 device screen showing the actual
 emulator captures, switchable by tabs, with an e-ink full-refresh flicker

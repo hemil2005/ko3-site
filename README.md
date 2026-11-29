@@ -39,6 +39,7 @@ assets/js/site.js       device plates, ASCII field, tag row, lightbox, copy
 assets/js/fandoms.js   120 real fandom names for the field
 assets/screens/         the eight crisp 600 × 800 emulator captures
 assets/plates/          three-tone reductions of those captures
+assets/storefront/      nine three-tone Storefront install captures
 assets/fonts/           Silkscreen, Literata, Departure Mono (self-hosted)
 assets/og.png           the social card
 tools/og.html           the reproducible source of the social card
@@ -61,8 +62,10 @@ To sync by hand, run `python3 tools/sync-release.py`.
 
 The screenshots are still manual: copy the plugin's new 600 × 800 captures into
 `assets/screens/` and re-run the three-tone conversion described in
-`PROVENANCE.md`. The masthead dateline is set from the visitor's clock; the
-static fallback reads "Today's edition" so no stale date is ever served.
+`PROVENANCE.md`. The Storefront guide uses captures 81–89 from the plugin
+repository, reduced into `assets/storefront/` the same way. The masthead
+dateline is set from the visitor's clock; the static fallback reads "Today's
+edition" so no stale date is ever served.
 
 ## Licence and credits
 

@@ -318,6 +318,233 @@
     });
   }
 
+  /* The Storefront path ------------------------------------------------ */
+
+  var storefrontGuide = document.querySelector("[data-storefront-guide]");
+
+  if (storefrontGuide) {
+    var sfFrames = [
+      {
+        src: "assets/storefront/01-tools.png",
+        no: "01",
+        caption: "Open Tools → Storefront. On this Kindle, between Read timer and Calibre.",
+        alt: "KOReader's Tools tab with Storefront listed between Read timer and Calibre."
+      },
+      {
+        src: "assets/storefront/02-plugins.png",
+        no: "02",
+        caption: "Open the magnifier on the Plugins tab. The catalogue opens on Plugins by default.",
+        alt: "Storefront's Plugins tab with the magnifier in the top bar and a list of plugins below."
+      },
+      {
+        src: "assets/storefront/03-search.png",
+        no: "03",
+        caption: "Type KO3 under Search text, then tap Apply. Leave Owner and Minimum stars empty.",
+        alt: "Storefront's Search dialog with KO3 typed under Search text; Owner and Minimum stars are empty."
+      },
+      {
+        src: "assets/storefront/04-result.png",
+        no: "04",
+        caption: "Tap the KO3 result. One match: KO3, by hemil2005.",
+        alt: "Storefront search results with KO3 as the only match, by hemil2005."
+      },
+      {
+        src: "assets/storefront/05-install.png",
+        no: "05",
+        caption: "Tap Install. Storefront reads the latest release and unpacks it into koreader/plugins/.",
+        alt: "KO3's Storefront page with a black Install button, a description, and README, Release Notes and Versions tabs."
+      },
+      {
+        src: "assets/storefront/06-download.png",
+        no: "06",
+        caption: "Let the download finish. Storefront shows the size and percentage; a tap cancels it.",
+        alt: "A Storefront download panel reading Downloading KO3, 2.2 MB of 2.7 MB, 81 percent, with a note that a tap cancels."
+      },
+      {
+        src: "assets/storefront/07-restart.png",
+        no: "07",
+        caption: "Tap Restart now. Storefront says \"Installed plugin 'ao3'\" — that is the plugin folder's name. KOReader needs the restart.",
+        alt: "A Storefront confirmation reading Installed plugin 'ao3', with Restart later and Restart now buttons."
+      },
+      {
+        src: "assets/storefront/08-tools-ko3.png",
+        no: "08",
+        caption: "Open Tools → KO3. After the restart, KO3 sits above Reading statistics.",
+        alt: "KOReader's Tools tab after the restart, with KO3 listed between Export highlights and notes and Reading statistics."
+      },
+      {
+        src: "assets/storefront/09-home.png",
+        no: "09",
+        caption: "KO3 opens on its landing page: Search works, the browse tiles, and the account shelf.",
+        alt: "KO3's landing page: the Archive of Our Own masthead, a Search works bar, and Browse tiles for Latest works, Fandoms, Author and Tag."
+      }
+    ];
+
+    var sfSteps = Array.prototype.slice.call(storefrontGuide.querySelectorAll("[data-guide-step]"));
+    var sfPanel = document.getElementById("sf-panel");
+    var sfImage = sfPanel ? sfPanel.querySelector(".device__img") : null;
+    var sfCaption = storefrontGuide.querySelector("[data-guide-caption]");
+    var sfFrame = storefrontGuide.querySelector("[data-guide-frame]");
+    var sfPrev = storefrontGuide.querySelector("[data-guide-prev]");
+    var sfNext = storefrontGuide.querySelector("[data-guide-next]");
+    var sfPlay = storefrontGuide.querySelector("[data-guide-play]");
+    var sfPlayLabel = storefrontGuide.querySelector("[data-guide-play-label]");
+    var sfPlayIcon = sfPlay ? sfPlay.querySelector("use") : null;
+    var sfControls = storefrontGuide.querySelector("[data-guide-controls]");
+    var sfDevice = storefrontGuide.querySelector(".guide__device");
+    var sfCurrent = -1;
+    var sfRefresh = 0;
+    var sfPaintTimer = 0;
+    var sfClearTimer = 0;
+    var sfTimer = 0;
+    var sfPlaying = false;
+
+    if (sfControls) sfControls.hidden = false;
+
+    sfFrames.forEach(function (frame) {
+      var preload = new Image();
+      preload.src = frame.src;
+    });
+
+    var sfPaint = function (index) {
+      var frame = sfFrames[index];
+      if (!frame) return;
+      if (sfImage) {
+        sfImage.src = frame.src;
+        sfImage.alt = frame.alt;
+      }
+      if (sfCaption) sfCaption.textContent = frame.caption;
+      if (sfFrame) sfFrame.textContent = frame.no;
+      if (sfPanel) sfPanel.setAttribute("aria-labelledby", "sf-step-" + index);
+    };
+
+    var sfSelect = function (index, animate) {
+      index = (index + sfFrames.length) % sfFrames.length;
+      if (index === sfCurrent) return;
+      sfCurrent = index;
+
+      sfSteps.forEach(function (step, i) {
+        var on = i === index;
+        step.setAttribute("aria-selected", on ? "true" : "false");
+        step.tabIndex = on ? 0 : -1;
+      });
+
+      if (!animate || reduceMotion || !sfPanel) {
+        sfPaint(index);
+        return;
+      }
+
+      var thisRefresh = ++sfRefresh;
+      window.clearTimeout(sfPaintTimer);
+      window.clearTimeout(sfClearTimer);
+      sfPanel.classList.remove("is-refreshing");
+      // Force the animation to restart when a reader changes frames quickly.
+      void sfPanel.offsetWidth;
+      sfPanel.classList.add("is-refreshing");
+
+      sfPaintTimer = window.setTimeout(function () {
+        if (thisRefresh !== sfRefresh) return;
+        sfPaint(index);
+      }, 190);
+
+      sfClearTimer = window.setTimeout(function () {
+        if (thisRefresh !== sfRefresh) return;
+        sfPanel.classList.remove("is-refreshing");
+      }, 520);
+    };
+
+    var sfStop = function () {
+      sfPlaying = false;
+      window.clearTimeout(sfTimer);
+      if (sfPlay) sfPlay.setAttribute("aria-pressed", "false");
+      if (sfPlayLabel) sfPlayLabel.textContent = "Play the path";
+      if (sfPlayIcon) sfPlayIcon.setAttribute("href", "#i-play");
+    };
+
+    var sfSchedule = function () {
+      window.clearTimeout(sfTimer);
+      sfTimer = window.setTimeout(function () {
+        if (!sfPlaying) return;
+        if (sfCurrent >= sfFrames.length - 1) {
+          sfStop();
+          return;
+        }
+        sfSelect(sfCurrent + 1, true);
+        sfSchedule();
+      }, 2600);
+    };
+
+    var sfStart = function () {
+      sfPlaying = true;
+      if (sfPlay) sfPlay.setAttribute("aria-pressed", "true");
+      if (sfPlayLabel) sfPlayLabel.textContent = "Stop";
+      if (sfPlayIcon) sfPlayIcon.setAttribute("href", "#i-stop");
+      if (sfCurrent === sfFrames.length - 1) sfSelect(0, true);
+      sfSchedule();
+    };
+
+    sfSteps.forEach(function (step, index) {
+      step.addEventListener("click", function () {
+        sfStop();
+        sfSelect(index, true);
+        if (sfDevice && window.matchMedia("(max-width: 980px)").matches) {
+          var rect = sfDevice.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            sfDevice.scrollIntoView({ block: "start", inline: "nearest" });
+          }
+        }
+      });
+    });
+
+    storefrontGuide.addEventListener("keydown", function (event) {
+      var index = sfSteps.indexOf(document.activeElement);
+      if (index === -1) return;
+      var next = index;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % sfSteps.length;
+      else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + sfSteps.length) % sfSteps.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = sfSteps.length - 1;
+      else return;
+      event.preventDefault();
+      sfStop();
+      sfSteps[next].focus();
+      sfSelect(next, true);
+    });
+
+    if (sfPrev) {
+      sfPrev.addEventListener("click", function () {
+        sfStop();
+        sfSelect(sfCurrent - 1, true);
+      });
+    }
+
+    if (sfNext) {
+      sfNext.addEventListener("click", function () {
+        sfStop();
+        sfSelect(sfCurrent + 1, true);
+      });
+    }
+
+    if (sfPlay) {
+      sfPlay.addEventListener("click", function () {
+        if (sfPlaying) sfStop();
+        else sfStart();
+      });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) sfStop();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) sfStop();
+      }, { threshold: 0.05 }).observe(storefrontGuide);
+    }
+
+    sfSelect(0, false);
+  }
+
   /* The plate lightbox -------------------------------------------------- */
 
   var dialog = document.getElementById("plate-dialog");

@@ -41,6 +41,30 @@ Mapping: `home` ← 02-home, `works` ← 06-works, `filters` ← 63-filter-tiles
 No content was added or removed. The reduction keeps black, one mid-grey and
 paper white, the way a four-grey e-ink panel resolves a screen.
 
+## Storefront plates
+
+The nine files in `assets/storefront/` are three-tone reductions of the
+Storefront installation captures supplied from a Kindle on 2026-11-29. They are
+the plugin repository's `screenshots/81-storefront-tools.png` through
+`screenshots/89-storefront-ko3-home.png`, reduced with the same command as the
+plates above:
+
+| File | Source capture | Contents |
+|---|---|---|
+| `01-tools.png` | `81-storefront-tools.png` | KOReader's Tools tab, with Storefront |
+| `02-plugins.png` | `82-storefront-plugins.png` | Storefront's Plugins list |
+| `03-search.png` | `83-storefront-search.png` | The Storefront search dialog |
+| `04-result.png` | `84-storefront-results.png` | KO3 as the only result |
+| `05-install.png` | `85-storefront-ko3-details.png` | The KO3 page and Install bar |
+| `06-download.png` | `86-storefront-downloading.png` | The release downloading |
+| `07-restart.png` | `87-storefront-installed.png` | The installed confirmation |
+| `08-tools-ko3.png` | `88-storefront-tools-ko3.png` | KO3 in the Tools tab after restart |
+| `09-home.png` | `89-storefront-ko3-home.png` | KO3's landing page |
+
+Storefront is a separate KOReader plugin by ultimatejimmy, not part of KO3.
+These captures show its own interface alongside KO3's. No content was added or
+removed; only the three-tone reduction was applied.
+
 ## Social card
 
 `assets/og.png` is a 1200 × 630 Playwright capture of `tools/og.html`, which

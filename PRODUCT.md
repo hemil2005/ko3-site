@@ -18,9 +18,9 @@ beyond him is hoped for rather than assumed.
 
 The public site for KO3, an unofficial Archive of Our Own client for KOReader.
 One page must let a reader understand what the plugin does, see that it is real,
-download the current release, install it in four steps, and trust it enough to
-sign in or save a work. It is static front-end only: no build server, no
-account, no tracking.
+download the current release, install it through Storefront or in four manual
+steps, and trust it enough to sign in or save a work. It is static front-end
+only: no build server, no account, no tracking.
 
 Success is a reader who either downloads the current release or leaves knowing
 exactly why KO3 is not for them, without a claim the plugin cannot keep.
@@ -42,6 +42,8 @@ kudos, bookmark, subscribe and Marked for Later.
 - 552 offline tests passing in the v1.9.2 tree.
 - Twelve real 600 × 800 captures from KOReader's emulator, already used in the
   plugin's README.
+- Nine real Kindle captures of the Storefront install, reduced to three tones
+  for the guide.
 - The plugin's own DESIGN.md, `screenshots/`, `docs/` and AGPL-3.0 licence.
 - No analytics, no external service, no invented testimonials or star counts.
 
@@ -61,12 +63,14 @@ values.
 ## Product Principles
 
 - Show the real screens; never a mockup of a screen that does not exist.
-- One page, one action: download, then install. Documentation is a link away.
+- One page, one job: get KO3 onto the device — through Storefront or the zip.
+  Documentation is a link away.
 - Every number is verifiable from the release, the index or the README.
 - The device is the hero; the website is the catalogue that explains it.
 
 ## Accessibility & Inclusion
 
-Keyboard-operable plate tabs and lightbox, visible focus, reduced-motion
-fallback for the ASCII field and the e-ink refresh, 4.5:1 contrast for body
-text, semantic headings, and content that reads without JavaScript.
+Keyboard-operable plate tabs, lightbox and Storefront guide, visible focus,
+reduced-motion fallback for the ASCII field, the e-ink refresh and the guide's
+flash, 4.5:1 contrast for body text, semantic headings, and content that reads
+without JavaScript.

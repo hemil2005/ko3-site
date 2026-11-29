@@ -191,7 +191,7 @@ The palette is a press proof: no hue, no tint, no tinted neutral. Six base tones
 
 ## Layout
 
-A 1320px catalogue measure inside `clamp(20px, 4vw, 56px)` gutters, with a `22–44px` column gap and `68–132px` between sections. The masthead is full-bleed: a 1px-ruled utility strip, a nameplate with the wordmark at the left edge and a right-aligned subtitle, and a ruled dateline beneath it. The hero is a three-column front page — 3/6/3 — with the headline spanning the full measure above it; the device column is 448px at most, and the ASCII field runs behind it and stops 104px above the column's foot. Entries run 4/7/1 (name, record, plate reference). The card spread is 4/8; the quiet check and install are 6/5 and 7/5. The plates are a four-column contact sheet; the section heads are a 4/7 split above a 2px rule. The limits grid is two columns; its last odd cell spans the measure.
+A 1320px catalogue measure inside `clamp(20px, 4vw, 56px)` gutters, with a `22–44px` column gap and `68–132px` between sections. The masthead is full-bleed: a 1px-ruled utility strip, a nameplate with the wordmark at the left edge and a right-aligned subtitle, and a ruled dateline beneath it. The hero is a three-column front page — 3/6/3 — with the headline spanning the full measure above it; the device column is 448px at most, and the ASCII field runs behind it and stops 104px above the column's foot. Entries run 4/7/1 (name, record, plate reference). The card spread is 4/8; the quiet check is 6/5, and the install's route head is 4/7, the Storefront guide 6/5 and the manual steps 7/5. The plates are a four-column contact sheet; the section heads are a 4/7 split above a 2px rule. The limits grid is two columns; its last odd cell spans the measure.
 
 Breakpoints: 1120px (the issue column joins the hero as a two-up band; the contact sheet drops to three columns), 980px (all split spreads stack; the contact sheet drops to two; the entry reference moves under the record), 720px (single column; the CTA moves above the device; the masthead nameplate stacks; the contact sheet drops to one; the quiet-check rules drop to 9.5px), 460px (the legend goes single-column; the terminal pre drops to 9.5px).
 
@@ -212,8 +212,13 @@ Square is the default: bars, tabs, plates, cards, the lightbox, the tree. The on
 ### Primary bar
 The one inverted bar a section may have. The default bar is a 62px black rectangle with a 2px ink border, a 15px Silkscreen label, an 11px Departure Mono meta line, and a 20px authored download arrow. The hero variant stacks the meta under the label and rises to 66px; the install variant keeps one row. On hover it flips to paper with ink type — instantly, no fade. The meta is Ink Copy on ink and slate on paper.
 
+The hero may also carry an outlined secondary bar beneath the primary: paper ground, the same 2px ink frame, a 12px Silkscreen label and an 11px meta, with the authored store icon. It is a pointer to the Storefront route, never a second download, and it inverts only on hover.
+
 ### Device plate
 A 420px black bezel with an 11px inset, a 7px radius and a 13px paper outline; under 720px it becomes 360px with a 10px outline. The screen is a real 600 × 800 capture, never a mockup. Five square tabs under it (I–V) put a Departure Mono numeral over a Silkscreen name and select Home, Works, Filters, Details and Updates; the strip is 448px at most (380px under 720), the selected tab inverts, and the screen performs a 460ms stepped e-ink refresh — black, paper, black, paper, image, with the image swapped at 190ms. Reduced motion skips the flash. A caption names the plate and states that it came from the emulator.
+
+### Storefront guide
+The recommended install route. A 4/7 route head pairs **Through Storefront.** with its copy and a separate Storefront note; the guide itself is a 6/5 spread with a nine-row vertical tablist — 11px numerals, 14px Silkscreen titles, 12px mono notes, the selected row inverted — beside a 448px device stage. The stage repaints through the same 460ms e-ink flash as the device plate (image at 190ms); choosing a step brings the stage into view under 980px. Below it, a Frame 01 / 09 caption and a 44px control row (previous, next, **Play the path**, which advances every 2.6s and stops at the end, offscreen, on a hidden tab, or when stopped). Reduced motion skips the flash.
 
 ### Plate sheet
 Eight 600 × 800 captures reduced to black, one mid-grey and paper, shown in a contact sheet with plate numerals: four columns, three at 1120px, two at 980px, one at 720px. The grid is a record, not cards: a 1px frame, no radius, no shadow, no caption box. Hover or focus adds a 3px ink outline and an Inspect stamp. Tap opens a crisp original in a native `<dialog>`: a 2px ink frame, a black title bar, a well stage, a paper Close button, and a caption.
@@ -242,6 +247,7 @@ The utility bar is a 1px-ruled strip of 11px Departure Mono at 0.075em, with the
 - **Do** label synthetic demonstrations — the sample work card and the quiet-check tick — in visible text.
 - **Do** use 1px rules for grouping and 2px only for section heads, the bar and the lightbox; keep the 7px tile radius for the device alone.
 - **Do** use the authored 24px SVG sprite in one 1.8px stroke (2.2px for the AO3 marks, 20px for the bar arrow, 12–9px inline); every arrow is drawn, never typed.
+- **Do** present Storefront as an optional community route and keep the zip install complete on its own.
 - **Do** stop the ASCII sweep and the refresh under reduced motion, and keep the page readable without JavaScript.
 
 ### Don't:
