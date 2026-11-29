@@ -13,7 +13,7 @@ colors:
 typography:
   wordmark:
     fontFamily: "Silkscreen, Courier New, monospace"
-    fontSize: "clamp(96px, 18.7vw, 232px)"
+    fontSize: "clamp(88px, 17.2vw, 210px)"
     fontWeight: 700
     lineHeight: 0.78
     letterSpacing: "-0.025em"
@@ -175,7 +175,7 @@ The palette is a press proof: no hue, no tint, no tinted neutral. Six base tones
 **Character:** Silkscreen gives the headings the hard, snapped edge of an e-ink UI; Literata is the reading voice, a serif designed for screens; Departure Mono carries the record — paths, numbers, captions, ASCII. The pairing is a catalogue, not a terminal: the mono never sets a paragraph.
 
 ### Hierarchy
-- **Wordmark** (700, `clamp(96px, 18.7vw, 232px)`, 0.78, -0.025em): the masthead nameplate, not a heading. The footer repeats it at `clamp(88px, 21vw, 290px)` / 0.76 / -0.03em, reduced to `clamp(84px, 26vw, 140px)` under 720px. It is the largest type on the page.
+- **Wordmark** (700, `clamp(88px, 17.2vw, 210px)`, 0.78, -0.025em): the masthead nameplate, not a heading. The footer repeats it at `clamp(88px, 21vw, 290px)` / 0.76 / -0.03em, reduced to `clamp(84px, 26vw, 140px)` under 720px. It is the largest type on the page.
 - **Display** (700, `clamp(40px, 7vw, 96px)`, 0.94, -0.012em): the front-page headline only. Upper case, two lines on desktop.
 - **Headline** (700, `clamp(34px, 4.4vw, 62px)`, 1.02, -0.01em): section titles. Upper case, set tight, allowed to break into two or three lines. The limits section raises its headline to `clamp(38px, 5.4vw, 78px)` / 0.98 on the inverted field.
 - **Title** (700, `clamp(18px, 1.85vw, 26px)`, 1.16, -0.005em): feature entries and plate-tab names. The sample work title is the exception: Literata 700 at `clamp(21px, 2.2vw, 28px)` / 1.16, because it is the work's own voice, not the catalogue's.
@@ -187,11 +187,11 @@ The palette is a press proof: no hue, no tint, no tinted neutral. Six base tones
 
 **The One Display Voice Rule.** Silkscreen is the display face; it never appears in a paragraph. Literata is the body face; it never appears in a control label.
 
-**The Nameplate Rule.** The wordmark is the largest type on the page and is not a heading. It may sit at 96–232px while the display headline stays at 40–96px; the footer stamp may go larger still.
+**The Nameplate Rule.** The wordmark is the largest type on the page and is not a heading. It may sit at 88-210px while the display headline stays at 40-96px; the footer stamp may go larger still.
 
 ## Layout
 
-A 1320px catalogue measure inside `clamp(20px, 4vw, 56px)` gutters, with a `22–44px` column gap and `68–132px` between sections. The masthead is full-bleed: a 1px-ruled utility strip, a nameplate with the wordmark at the left edge and a right-aligned subtitle, and a ruled dateline beneath it. The hero is a three-column front page — 3/6/3 — with the headline spanning the full measure above it; the device column is 448px at most, and the ASCII field runs behind it and stops 104px above the column's foot. Entries run 4/7/1 (name, record, plate reference). The card spread is 4/8; the quiet check is 6/5, and the install's route head is 4/7, the Storefront guide 6/5 and the manual steps 7/5. The plates are a four-column contact sheet; the section heads are a 4/7 split above a 2px rule. The limits grid is two columns; its last odd cell spans the measure.
+A 1320px catalogue measure inside `clamp(20px, 4vw, 56px)` gutters, with a `22–44px` column gap and `68–132px` between sections. The masthead is full-bleed: a 1px-ruled utility strip, a nameplate with the wordmark at the left edge and a right-aligned subtitle, and a ruled dateline beneath it. The hero is a three-column front page — 3/6/3 — with the headline spanning the full measure above it; the device column is 448px at most, and the ASCII field runs behind it, reaches one column gap past each side into the gutters (10px under 720px), and stops 104px above the column's foot. Entries run 4/7/1 (name, record, plate reference). The card spread is 4/8; the quiet check is 6/5, and the install's route head is 4/7, the Storefront guide 6/5 and the manual steps 7/5. The plates are a four-column contact sheet; the section heads are a 4/7 split above a 2px rule. The limits grid is two columns; its last odd cell spans the measure.
 
 Breakpoints: 1120px (the issue column joins the hero as a two-up band; the contact sheet drops to three columns), 980px (all split spreads stack; the contact sheet drops to two; the entry reference moves under the record), 720px (single column; the CTA moves above the device; the masthead nameplate stacks; the contact sheet drops to one; the quiet-check rules drop to 9.5px), 460px (the legend goes single-column; the terminal pre drops to 9.5px).
 
@@ -227,7 +227,7 @@ Eight 600 × 800 captures reduced to black, one mid-grey and paper, shown in a c
 A real AO3 card rebuilt in HTML: a 94px marks column holding a 2 × 2 grid of 44px marks with 2px gaps, a bold Literata title with a byline that shares the line when it fits, a 14.5px fandom line, a single folded tag row that opens in place, a three-line summary at 15.5px/60ch, and an 11px mono stats line. The T is typographic; the warning, category and completion marks are authored SVG at 22px and 2.2px stroke. The whole card is labelled **SPECIMEN · SYNTHETIC WORK · NOT ON AO3**; it is a demonstration, not a live record.
 
 ### ASCII field
-A canvas of 120 real fandom names from the shipped index, 10px Departure Mono, at 9% ink with a brighter 138px refresh band at 52% sweeping diagonally at a 45ms frame cap. It is a background plate: never behind body copy, masked at the edges with a radial alpha mask, paused offscreen and when the tab is hidden, static under `prefers-reduced-motion`. The HTML is not read from AO3; the names ship in `assets/js/fandoms.js`.
+A canvas of 120 real fandom names from the shipped index, 10px Departure Mono, at 12% ink with a brighter 220px refresh band at 55% sweeping diagonally at 50px/s under a 32ms frame cap. The band loops continuously — one band width of lead-in, no off-screen pause — and starts part-way through so it is visible at load. It is a background plate: never behind body copy, cleared by a vertical elliptical alpha mask that fades before the copy columns and at the foot, paused offscreen and when the tab is hidden, static under `prefers-reduced-motion`. The base rows and the bright rows are painted once to offscreen layers and blitted per frame. The HTML is not read from AO3; the names ship in `assets/js/fandoms.js`.
 
 ### Terminal and tree
 The quiet check is a black panel with a white mono record, a `#5a5a5a` rule under the title bar, a 10.5px pre, and a visible **SIMULATED TICK** label plus a sample-work caption. The install tree is a paper panel inside a 1px frame with a `#d4d4d4` inset around a well path block and an 11px copy control; the path is always lowercase and set in mono, even inside a Silkscreen heading.
@@ -236,7 +236,7 @@ The quiet check is a black panel with a white mono record, a `#5a5a5a` rule unde
 An 11px bordered mono stamp inside a limits heading. It marks a planned capability, not a shipped one, and sits at the label floor.
 
 ### Navigation
-The utility bar is a 1px-ruled strip of 11px Departure Mono at 0.075em, with the page nav centred. The issue index is a leader list of 11px records with a 9px authored arrow, not chips. The footer repeats the wordmark as a stamp and keeps the document's end line.
+The utility bar is a 1px-ruled strip of 11px Departure Mono at 0.075em, with the page nav centred. Its links carry a persistent 1px underline 4px off the baseline and invert to ink-on-paper on hover, so they read as controls rather than text. The issue index is a leader list of 11px records with a 9px authored arrow, not chips. The footer repeats the wordmark as a stamp and keeps the document's end line.
 
 ## Do's and Don'ts
 

@@ -151,28 +151,52 @@
     var rows = [];
     var width = 0;
     var height = 0;
+    var dpr = 1;
     var rowHeight = 12;
+    var rowLean = 3;
+    var bandWidth = 220;
     var frame = 0;
     var running = false;
     var started = 0;
     var visible = false;
     var lastDraw = 0;
+    var font = '10px "Departure Mono", "Courier New", monospace';
+    var baseInk = "rgba(0,0,0,0.12)";
+    var sweepInk = "rgba(0,0,0,0.55)";
+    var baseLayer = document.createElement("canvas");
+    var sweepLayer = document.createElement("canvas");
+    var baseCtx = baseLayer.getContext("2d");
+    var sweepCtx = sweepLayer.getContext("2d");
+
+    var paintLayer = function (layer, layerCtx, ink) {
+      if (!layerCtx) return;
+      layer.width = Math.round(width * dpr);
+      layer.height = Math.round(height * dpr);
+      layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layerCtx.font = font;
+      layerCtx.textBaseline = "alphabetic";
+      layerCtx.fillStyle = ink;
+      layerCtx.clearRect(0, 0, width, height);
+
+      for (var i = 0; i < rows.length; i += 1) {
+        layerCtx.fillText(rows[i].text, rows[i].x, i * rowHeight + 11);
+      }
+    };
 
     var build = function () {
       if (!ctx || !field) return;
       var rect = field.getBoundingClientRect();
       width = Math.max(1, Math.round(rect.width));
       height = Math.max(1, Math.round(rect.height));
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = width + "px";
       canvas.style.height = height + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = '10px "Departure Mono", "Courier New", monospace';
+      ctx.font = font;
       ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "rgba(0,0,0,0.1)";
 
       var charWidth = Math.max(5.2, ctx.measureText("M").width);
       rowHeight = 12;
@@ -189,38 +213,36 @@
         }
         rows.push({ text: text, x: -(r % 5) * (charWidth * 2.4) });
       }
+
+      paintLayer(baseLayer, baseCtx, baseInk);
+      paintLayer(sweepLayer, sweepCtx, sweepInk);
     };
 
     var draw = function (now) {
       if (!ctx || !width || !height) return;
       ctx.clearRect(0, 0, width, height);
-      ctx.font = '10px "Departure Mono", "Courier New", monospace';
-      ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "rgba(0,0,0,0.1)";
+      ctx.drawImage(baseLayer, 0, 0, width, height);
 
-      var sweep = reduceMotion ? width * 0.36 : ((now - started) * 0.032) % (width + 360);
-      var band = 138;
+      var lean = rows.length * rowLean;
+      var sweep = reduceMotion
+        ? width * 0.58
+        : (((now - started) * 0.05) % (width + bandWidth)) - bandWidth;
 
-      for (var i = 0; i < rows.length; i += 1) {
-        var row = rows[i];
-        var y = i * rowHeight + 11;
-        ctx.fillStyle = "rgba(0,0,0,0.09)";
-        ctx.fillText(row.text, row.x, y);
-
-        var phase = sweep + i * 22 - 180;
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(phase - band / 2, y - rowHeight + 2, band, rowHeight);
-        ctx.clip();
-        ctx.fillStyle = "rgba(0,0,0,0.52)";
-        ctx.fillText(row.text, row.x, y);
-        ctx.restore();
-      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(sweep, 0);
+      ctx.lineTo(sweep + bandWidth, 0);
+      ctx.lineTo(sweep + bandWidth + lean, height);
+      ctx.lineTo(sweep + lean, height);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(sweepLayer, 0, 0, width, height);
+      ctx.restore();
     };
 
     var loop = function (now) {
       if (!running) return;
-      if (now - lastDraw > 45) {
+      if (now - lastDraw > 32) {
         draw(now);
         lastDraw = now;
       }
@@ -247,7 +269,8 @@
       if (visible && !document.hidden) start();
     };
 
-    started = performance.now();
+    /* Start part-way into the sweep so the band is already on the page. */
+    started = performance.now() - 9000;
     build();
 
     if ("ResizeObserver" in window && field) {
@@ -272,7 +295,7 @@
       var seen = new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
         if (visible) {
-          started = performance.now() - 1200;
+          started = performance.now() - 9000;
           restart();
         } else {
           stop();

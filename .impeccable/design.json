@@ -160,8 +160,8 @@
       },
       {
         "name": "ascii-sweep",
-        "value": "~45ms frame cap",
-        "purpose": "A slow diagonal refresh band in the fandom field; paused offscreen and under reduced motion."
+        "value": "~32ms frame cap, 50px/s loop",
+        "purpose": "A continuous diagonal refresh band in the fandom field, looping while visible; paused offscreen and under reduced motion."
       },
       {
         "name": "state-flip",
@@ -283,7 +283,7 @@
       },
       {
         "name": "The Nameplate Rule",
-        "body": "The wordmark is the largest type on the page and is not a heading. It may sit at 96–232px while the display headline stays at 40–96px; the footer stamp may go larger still.",
+        "body": "The wordmark is the largest type on the page and is not a heading. It may sit at 88-210px while the display headline stays at 40-96px; the footer stamp may go larger still.",
         "section": "typography"
       },
       {
