@@ -29,6 +29,12 @@ jobs:
       - name: Sync the latest plugin release
         run: python3 tools/sync-release.py
 
+      - name: Stamp the asset URLs
+        run: |
+          # A browser must not keep yesterday's stylesheet after a push.
+          stamp="${GITHUB_SHA::8}"
+          sed -i "s/?v=dev/?v=${stamp}/g" index.html
+
       - name: Stage the static files
         run: |
           mkdir -p _site

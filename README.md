@@ -21,7 +21,9 @@ but the clipboard button needs a secure context (`localhost` or HTTPS).
 
 Live at <https://hemil2005.github.io/ko3-site/>. Pushing to `main` publishes the
 page with the workflow in `.github/workflows/pages.yml`, which uploads
-`index.html` and `assets/` as the Pages artifact.
+`index.html` and `assets/` as the Pages artifact. `index.html` links its CSS and
+JS with `?v=dev`; the workflow replaces that with the commit SHA, so a browser
+cannot keep the previous stylesheet or script after a push.
 
 First-time setup for a new repository: create it, then **Settings → Pages →
 Build and deployment → Source: GitHub Actions**.
