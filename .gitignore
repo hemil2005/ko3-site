@@ -10,3 +10,7 @@ desktop.ini
 .impeccable/*.local.json
 
 .impeccable/detect*.json
+
+# Python bytecode from the release sync.
+__pycache__/
+*.pyc

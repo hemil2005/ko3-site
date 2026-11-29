@@ -15,9 +15,9 @@ KOReader. They have heard about KO3 and need to decide, see it working, and
 install it from a phone or laptop. The page must also work for a reader who has
 never installed a KOReader plugin.
 
-**Action:** download the v1.9.1 zip from GitHub Releases; the secondary path is
+**Action:** download the v1.9.2 zip from GitHub Releases; the secondary path is
 the four-step install. Proof: eight real 600 × 800 emulator captures on the page, the
-77,535-fandom shipped index, v1.9.1 release facts (2.8 MB, 551 offline tests),
+77,535-fandom shipped index, v1.9.2 release facts (2.9 MB, 552 offline tests),
 and stated limits. No testimonials, star counts or invented benchmarks.
 
 **Constraints:** static HTML/CSS/JS only, no build step and no third-party
@@ -37,7 +37,7 @@ a colophon. The ASCII fandom field and the e-ink full-refresh flicker are the
 material, not decoration.
 
 STORY: In one viewport a reader understands that KO3 puts AO3 on the e-reader
-they already own, with no browser; they see the real screens, download v1.9.1,
+they already own, with no browser; they see the real screens, download v1.9.2,
 install it in four steps, and trust it because the limits are stated before the
 footer.
 

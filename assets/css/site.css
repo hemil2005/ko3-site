@@ -1280,7 +1280,7 @@ strong {
   margin-left: 6px;
   padding: 1px 4px;
   border: 1px solid currentColor;
-  font: 400 8px/1.4 var(--f-data);
+  font: 400 11px/1.2 var(--f-data);
   letter-spacing: 0.08em;
   vertical-align: 2px;
   white-space: nowrap;

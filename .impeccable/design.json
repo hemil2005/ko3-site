@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T18:28:39Z",
+  "generatedAt": "2026-11-29T07:15:05Z",
   "title": "Design System: KO3 site",
   "extensions": {
     "colorMeta": {
@@ -93,20 +93,54 @@
           "#a4a4a4",
           "#afafaf"
         ]
+      },
+      "ink-copy": {
+        "role": "neutral",
+        "displayName": "Ink Copy",
+        "canonical": "#cfcfcf",
+        "tonalRamp": [
+          "#8f8f8f",
+          "#a3a3a3",
+          "#b8b8b8",
+          "#c4c4c4",
+          "#cfcfcf",
+          "#d9d9d9",
+          "#e4e4e4",
+          "#efefef"
+        ]
+      },
+      "ink-rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#606060",
+        "tonalRamp": [
+          "#2e2e2e",
+          "#3d3d3d",
+          "#4d4d4d",
+          "#565656",
+          "#606060",
+          "#757575",
+          "#8a8a8a",
+          "#9f9f9f"
+        ]
       }
     },
     "typographyMeta": {
+      "wordmark": {
+        "displayName": "KO3 Nameplate",
+        "purpose": "The masthead and footer wordmark; the largest type on the page, not a heading."
+      },
       "display": {
         "displayName": "Pixel Display",
         "purpose": "The front-page headline only; Silkscreen, 700, upper case."
       },
       "headline": {
         "displayName": "Pixel Headline",
-        "purpose": "Section titles and the footer stamp."
+        "purpose": "Section titles and the footer stamp; the limits section takes the larger 38-78px cut."
       },
       "title": {
         "displayName": "Pixel Title",
-        "purpose": "Feature entries, plate tabs, work-card controls."
+        "purpose": "Feature entries and plate-tab names; the work-card title is the Literata exception."
       },
       "body": {
         "displayName": "Reading Serif",
@@ -122,12 +156,17 @@
       {
         "name": "eink-refresh",
         "value": "460ms steps(1, end)",
-        "purpose": "The full-refresh flash between device plates: black, paper, black, paper, image."
+        "purpose": "The full-refresh flash between device plates: black, paper, black, paper, image; the image swaps at 190ms."
       },
       {
         "name": "ascii-sweep",
         "value": "~45ms frame cap",
         "purpose": "A slow diagonal refresh band in the fandom field; paused offscreen and under reduced motion."
+      },
+      {
+        "name": "state-flip",
+        "value": "0ms",
+        "purpose": "Hover, selection and focus treatments flip instantly; the refresh is the only authored transition."
       }
     ],
     "breakpoints": [
@@ -153,54 +192,64 @@
     {
       "name": "Primary bar",
       "kind": "button",
-      "refersTo": "bar-primary",
-      "description": "The single inverted action in a section; the hero version stacks its size line.",
-      "html": "<a class=\"ds-bar\" href=\"#\"><span class=\"ds-bar-label\">Download v1.9.1</span><span class=\"ds-bar-meta\">ZIP · 2.8 MB</span><span class=\"ds-bar-arrow\" aria-hidden=\"true\">↓</span></a>",
-      "css": ".ds-bar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: \"label arrow\" \"meta arrow\"; align-content: center; gap: 2px 12px; min-height: 66px; padding: 9px 18px; background: var(--ink, #000); color: var(--paper, #fff); border: 2px solid var(--ink, #000); font-family: \"Silkscreen\", monospace; font-weight: 700; font-size: 15px; line-height: 1.2; text-transform: uppercase; text-decoration: none; } .ds-bar-label { grid-area: label; } .ds-bar-meta { grid-area: meta; font-family: \"Departure Mono\", monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.05em; color: #cfcfcf; } .ds-bar-arrow { grid-area: arrow; align-self: center; font-size: 20px; } .ds-bar:hover { background: var(--paper, #fff); color: var(--ink, #000); } .ds-bar:hover .ds-bar-meta { color: var(--slate, #626262); } .ds-bar:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
+      "refersTo": "bar-primary-hero",
+      "description": "The hero bar: the one inverted action on the front page, with its size line stacked under the label.",
+      "html": "<a class=\"ds-bar\" href=\"#\"><span class=\"ds-bar-label\">Download v1.9.2</span><span class=\"ds-bar-meta\">ZIP · 2.9 MB</span><svg class=\"ds-bar-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5v11\"/><path d=\"M7.5 10.5 12 15l4.5-4.5\"/><path d=\"M4.5 19.5h15\"/></svg></a>",
+      "css": ".ds-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: \"label icon\" \"meta icon\"; align-content: center; gap: 2px 12px; min-height: 66px; padding: 9px 16px 9px 18px; background: var(--ink, #000); color: var(--paper, #fff); border: 2px solid var(--ink, #000); font: 700 15px/1.2 \"Silkscreen\", \"Courier New\", monospace; text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; } .ds-bar-label { grid-area: label; } .ds-bar-meta { grid-area: meta; font: 400 11px/1.3 \"Departure Mono\", \"Courier New\", monospace; letter-spacing: 0.05em; color: #cfcfcf; } .ds-bar-icon { grid-area: icon; align-self: center; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-bar:hover { background: var(--paper, #fff); color: var(--ink, #000); } .ds-bar:hover .ds-bar-meta { color: var(--slate, #626262); } .ds-bar:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
     },
     {
       "name": "Plate tab",
       "kind": "nav",
       "refersTo": "plate-tab",
-      "description": "A square 46px tab for the five device plates; the selected tab inverts.",
-      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">I Home</button><button class=\"ds-tab\">II Works</button><button class=\"ds-tab\">III Filters</button></div>",
-      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 448px; max-width: 100%; } .ds-tab { appearance: none; min-height: 46px; padding: 7px 2px; background: var(--paper, #fff); color: var(--ink, #000); border: 1px solid var(--ink, #000); border-radius: 0; font-family: \"Silkscreen\", monospace; font-size: 11px; text-transform: uppercase; cursor: pointer; } .ds-tab:hover { background: var(--well, #f1f1f1); } .ds-tab[aria-selected=\"true\"] { background: var(--ink, #000); color: var(--paper, #fff); }"
+      "description": "A square 46px tab for the five device plates; a mono numeral sits over a Silkscreen name, and the selected tab inverts.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Screens on the device\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-tab-no\">I</span><span class=\"ds-tab-name\">Home</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-tab-no\">II</span><span class=\"ds-tab-name\">Works</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-tab-no\">III</span><span class=\"ds-tab-name\">Filters</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-tab-no\">IV</span><span class=\"ds-tab-name\">Details</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-tab-no\">V</span><span class=\"ds-tab-name\">Updates</span></button></div>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 448px; } .ds-tab { appearance: none; min-height: 46px; padding: 7px 2px 6px; background: var(--paper, #fff); color: var(--ink, #000); border: 1px solid var(--ink, #000); border-radius: 0; cursor: pointer; text-transform: uppercase; } .ds-tab-no { display: block; font: 400 11px/1.15 \"Departure Mono\", \"Courier New\", monospace; letter-spacing: 0.04em; } .ds-tab-name { display: block; margin-top: 2px; font: 400 11px/1.15 \"Silkscreen\", \"Courier New\", monospace; letter-spacing: 0.01em; } .ds-tab:hover { background: var(--well, #f1f1f1); } .ds-tab[aria-selected=\"true\"] { background: var(--ink, #000); color: var(--paper, #fff); } .ds-tab:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 2px; }"
     },
     {
       "name": "Tag row",
       "kind": "button",
       "refersTo": "tagbox",
-      "description": "A folded one-line tag record that opens in place. The + is a text control, not an icon font.",
-      "html": "<button class=\"ds-tagbox\" aria-expanded=\"false\"><span>Dithering, E-Ink, Slow Burn, Canon Compliant, +3 more</span><span class=\"ds-plus\">+</span></button>",
-      "css": ".ds-tagbox { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 10px; background: var(--paper, #fff); color: var(--ink, #000); border: 1px solid var(--ink, #000); border-radius: 0; font-family: \"Departure Mono\", monospace; font-size: 11.5px; line-height: 1.5; text-align: left; cursor: pointer; } .ds-tagbox span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-plus { flex: none; font-weight: 700; } .ds-tagbox:hover { background: var(--well, #f1f1f1); } .ds-tagbox:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
+      "description": "A folded one-line tag record that opens in place. The +/− is a text control, not an icon font.",
+      "html": "<button class=\"ds-tagbox\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-tagbox-folded\">Dithering, E-Ink, Slow Burn, Canon Compliant<span class=\"ds-tagbox-more\"> +3 more</span><span class=\"ds-tagbox-all\" hidden>, Fluff, No Beta We Die Like My Battery, Background Lighthouse</span></span><span class=\"ds-tagbox-action\" aria-hidden=\"true\">+</span></button>",
+      "css": ".ds-tagbox { appearance: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; min-width: 0; padding: 8px 10px; background: var(--paper, #fff); border: 1px solid var(--ink, #000); border-radius: 0; color: var(--ink, #000); text-align: left; cursor: pointer; font: 400 11.5px/1.5 \"Departure Mono\", \"Courier New\", monospace; } .ds-tagbox-folded { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-tagbox.is-open .ds-tagbox-folded { white-space: normal; overflow: visible; } .ds-tagbox-more { color: var(--slate, #626262); } .ds-tagbox-action { flex: none; width: 15px; text-align: center; font: 700 16px/1.1 \"Departure Mono\", \"Courier New\", monospace; } .ds-tagbox:hover { background: var(--well, #f1f1f1); } .ds-tagbox:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
+    },
+    {
+      "name": "Work card specimen",
+      "kind": "card",
+      "description": "The synthetic specimen: a real AO3 card form rebuilt in ink, shown inside its labelled, dithered frame.",
+      "html": "<div class=\"ds-specimen\"><p class=\"ds-specimen-stamp\">Specimen · synthetic work · not on AO3</p><article class=\"ds-workcard\"><div class=\"ds-marks\" role=\"img\" aria-label=\"Teen And Up Audiences, Creator Chose Not To Use Archive Warnings, Gen, Complete\"><span class=\"ds-mark\">T</span><span class=\"ds-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5 21 20H3z\"/><path d=\"M12 9.5V14\"/><path d=\"M12 17.2v.1\"/></svg></span><span class=\"ds-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"7.5\"/><circle cx=\"12\" cy=\"12\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg></span><span class=\"ds-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.4l4.6 4.6 10.4-10.6\"/></svg></span></div><div class=\"ds-workcard-body\"><div class=\"ds-workcard-head\"><h3 class=\"ds-workcard-title\">The Cartographer of Small Hours</h3><p class=\"ds-workcard-byline\">by <b>inkandpixel</b></p></div><p class=\"ds-workcard-fandom\">Original Work · Original Character/Original Character</p><p class=\"ds-workcard-tags\">Dithering, E-Ink, Slow Burn, Canon Compliant <span>+3 more</span></p><p class=\"ds-workcard-summary\">A cartographer maps a coastline that only appears at low tide. The lighthouse keeper has been waiting for someone to notice. Written in 1-bit; read in bed.</p><p class=\"ds-workcard-stats\"><span>Words <b>12,480</b></span><span>Chapters <b>4/4</b></span><span>Updated <b>21 Nov 2026</b></span></p></div></article></div>",
+      "css": ".ds-specimen { position: relative; padding: clamp(14px, 2.2vw, 30px); background: var(--paper, #fff); border: 1px solid var(--ink, #000); overflow: hidden; } .ds-specimen::before { content: \"\"; position: absolute; inset: 0; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0zM2 2h2v2H2z' fill='%23000'/%3E%3C/svg%3E\"); background-size: 4px 4px; opacity: 0.07; pointer-events: none; } .ds-specimen > * { position: relative; } .ds-specimen-stamp { margin: 0 0 12px; font: 400 11px/1.4 \"Departure Mono\", \"Courier New\", monospace; text-transform: uppercase; letter-spacing: 0.09em; color: var(--graphite, #3d3d3d); } .ds-workcard { display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); padding: clamp(14px, 2vw, 26px); background: var(--paper, #fff); color: var(--ink, #000); } .ds-marks { display: grid; grid-template-columns: 44px 44px; gap: 2px; align-content: start; } .ds-mark { width: 44px; height: 44px; border: 1px solid var(--ink, #000); display: grid; place-items: center; font: 700 17px/1 \"Silkscreen\", \"Courier New\", monospace; } .ds-mark svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .ds-workcard-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .ds-workcard-title { margin: 0; font: 700 clamp(21px, 2.2vw, 28px)/1.16 \"Literata\", Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; } .ds-workcard-byline { margin: 0; font: 400 13.5px/1.62 \"Literata\", Georgia, serif; color: var(--graphite, #3d3d3d); white-space: nowrap; } .ds-workcard-fandom { margin: 8px 0 0; font: 400 14.5px/1.45 \"Literata\", Georgia, serif; color: var(--graphite, #3d3d3d); } .ds-workcard-tags { margin: 12px 0 0; padding: 8px 10px; border: 1px solid var(--ink, #000); font: 400 11.5px/1.5 \"Departure Mono\", \"Courier New\", monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-workcard-tags span { color: var(--slate, #626262); } .ds-workcard-summary { margin: 12px 0 0; font: 400 15.5px/1.55 \"Literata\", Georgia, serif; max-width: 60ch; } .ds-workcard-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--ink, #000); font: 400 11px/1.4 \"Departure Mono\", \"Courier New\", monospace; text-transform: uppercase; letter-spacing: 0.04em; color: var(--graphite, #3d3d3d); } .ds-workcard-stats b { color: var(--ink, #000); font-weight: 400; } @media (max-width: 520px) { .ds-workcard { grid-template-columns: minmax(0, 1fr); } }"
     },
     {
       "name": "Quiet terminal",
       "kind": "custom",
-      "description": "A black paper-like record of one simulated quiet check, with a visible simulated label.",
-      "html": "<div class=\"ds-terminal\"><p class=\"ds-terminal-bar\">quiet-check · simulated tick <span>200</span></p><pre class=\"ds-terminal-pre\">GET /works/12345678/navigate\n  saved copy  3 / 7\n  live work   5 / 7\n  gap         2 new\n\n  &gt; nothing downloaded.</pre></div>",
-      "css": ".ds-terminal { min-width: 0; background: var(--ink, #000); color: var(--paper, #fff); border: 1px solid var(--ink, #000); } .ds-terminal-bar { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 8px 12px; border-bottom: 1px solid #5a5a5a; font-family: \"Departure Mono\", monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; } .ds-terminal-pre { margin: 0; padding: 22px; font-family: \"Departure Mono\", monospace; font-size: 10.5px; line-height: 1.62; white-space: pre; overflow-x: auto; }"
+      "description": "The simulated quiet-check record: a black panel with a white mono frame and a visible simulated label.",
+      "html": "<div class=\"ds-terminal\"><p class=\"ds-terminal-bar\">quiet-check · simulated tick <span>200</span></p><pre class=\"ds-terminal-pre\">GET /works/12345678/navigate\n  ao3.org · a few hundred bytes\n\n  +---------------------------+\n  | saved copy        3 / 7   |\n  | live work         5 / 7   |\n  | gap               2 new   |\n  | downloads         0       |\n  +---------------------------+\n\n  bell ...... dot\n  waiting ... you\n\n  &gt; nothing downloaded.</pre></div>",
+      "css": ".ds-terminal { min-width: 0; background: var(--ink, #000); color: var(--paper, #fff); border: 1px solid var(--ink, #000); } .ds-terminal-bar { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 8px 12px; border-bottom: 1px solid #5a5a5a; font: 400 11px/1.4 \"Departure Mono\", \"Courier New\", monospace; text-transform: uppercase; letter-spacing: 0.08em; } .ds-terminal-pre { max-width: 100%; margin: 0; padding: 22px; font: 400 10.5px/1.62 \"Departure Mono\", \"Courier New\", monospace; white-space: pre; overflow-x: auto; }"
     },
     {
       "name": "Copy control",
       "kind": "button",
+      "refersTo": "copy-control",
       "description": "A bordered mono button for a path; it flips to ink on hover and reports its state in a live region.",
-      "html": "<button class=\"ds-copy\">Copy path</button>",
-      "css": ".ds-copy { appearance: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 10px; background: var(--paper, #fff); color: var(--ink, #000); border: 1px solid var(--ink, #000); border-radius: 0; font-family: \"Departure Mono\", monospace; font-size: 11px; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; } .ds-copy:hover { background: var(--ink, #000); color: var(--paper, #fff); } .ds-copy:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
+      "html": "<button class=\"ds-copy\" type=\"button\"><svg class=\"ds-copy-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"12\" rx=\"1\"/><path d=\"M15.5 5.5h-10v12\"/></svg> Copy path</button>",
+      "css": ".ds-copy { appearance: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 10px; background: var(--paper, #fff); color: var(--ink, #000); border: 1px solid var(--ink, #000); border-radius: 0; font: 400 11px/1 \"Departure Mono\", \"Courier New\", monospace; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; } .ds-copy-icon { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-copy:hover { background: var(--ink, #000); color: var(--paper, #fff); } .ds-copy:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
     },
     {
       "name": "Issue link",
       "kind": "nav",
+      "refersTo": "issue-link",
       "description": "A catalogue leader row: 11px mono, a 1px rule, and an authored arrow at the right.",
-      "html": "<a class=\"ds-issue\" href=\"#\"><span>The works</span><span aria-hidden=\"true\">›</span></a>",
-      "css": ".ds-issue { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--ink, #000); color: var(--ink, #000); font-family: \"Departure Mono\", monospace; font-size: 11px; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; } .ds-issue:hover { text-decoration: underline; text-underline-offset: 0.2em; } .ds-issue:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
+      "html": "<a class=\"ds-issue\" href=\"#\"><span>The works</span><svg class=\"ds-issue-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5.5 15.5 12 9 18.5\"/></svg></a>",
+      "css": ".ds-issue { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--ink, #000); color: var(--ink, #000); font: 400 11px/1.4 \"Departure Mono\", \"Courier New\", monospace; text-transform: uppercase; letter-spacing: 0.045em; text-decoration: none; } .ds-issue-icon { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-issue:hover { text-decoration: underline; text-underline-offset: 0.2em; } .ds-issue:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }"
     }
   ],
   "narrative": {
     "northStar": "The Printed Catalogue",
-    "overview": "This is the web front page of a catalogue for a device: ink on paper, set in a pixel display face, with a real 600 × 800 e-reader as the centre plate. The catalogue voice is inherited from KO3's native design system, not invented for the web. It is a Persuade surface, so the first viewport must carry the offer and the download; but the page earns attention through specificity — real screens, a real index, a real trade-off — rather than through landing-page furniture. The material is deliberately narrow: black, paper white, two greys, one 7px tile radius, and dither where a tint would normally go. Depth comes from rules, inversion and a paper mat, never from shadows. The screen is shown working: a real emulator capture whose plates change with an e-ink full-refresh flicker. Behind it, the shipped fandom index runs as an ASCII field, dim and alive, pausing when it leaves the viewport or when motion is reduced.",
+    "overview": "This is the web front page of a catalogue for a device: ink on paper, set in a pixel display face, with a real 600 × 800 e-reader as the centre plate. Its largest mark is the KO3 nameplate, not the headline; the page behaves like a cover with a working plate bound into it. The catalogue voice is inherited from KO3's native design system, not invented for the web. It is a Persuade surface, so the first viewport must carry the offer and the download; but the page earns attention through specificity — real screens, a real index, a real trade-off — rather than through landing-page furniture.\n\nThe material is deliberately narrow: black, paper white, two paper greys, two on-ink support greys, one 7px tile radius, and dither where a tint would normally go. Depth comes from rules, inversion and a paper mat, never from shadows. The screen is shown working: a real emulator capture whose plates change with an e-ink full-refresh flicker. Behind it, the shipped fandom index runs as an ASCII field, dim and alive, pausing when it leaves the viewport or when motion is reduced.\n\nThe page refuses the AI-landing-page defaults the category reaches for: the split hero with a badge row, the equal-card feature grid, the hero metric, the gradient, the glass panel, the centred headline. Content is set like a printed record: masthead, dateline, plate numbers, leaders, a specimen, a colophon.",
     "keyCharacteristics": [
-      "Pure monochrome: ink, paper, and greys made by dithering.",
+      "Pure monochrome: ink, paper, and greys made by dithering or mixed for the inverted field.",
+      "A nameplate larger than the headline: the brand is the cover, not a logo lockup.",
       "A working device plate at the centre, not a product illustration.",
       "Editorial rhythm: masthead, sections as records, a plate sheet, a terminal, a colophon.",
       "Pixel display, reading serif, data mono — each with one job.",
@@ -218,13 +267,23 @@
         "section": "colors"
       },
       {
+        "name": "The On-Ink Greys Rule",
+        "body": "Graphite and slate are for paper. On the inverted field, secondary copy is Ink Copy and rules are Ink Rule; a black surface never takes a paper grey.",
+        "section": "colors"
+      },
+      {
         "name": "The Microtype Floor Rule",
-        "body": "A label may be 11px; a sentence may not. If it reads as prose, it is 12px or larger. Code and terminal output are the only exceptions.",
+        "body": "A label may be 11px; a sentence may not. If it reads as prose, it is 12px or larger. Code and terminal output are the only exceptions. The 9.5px quiet-check rule list under 720px is the current functional text below the floor; treat it as drift to repair, not as precedent.",
         "section": "typography"
       },
       {
         "name": "The One Display Voice Rule",
         "body": "Silkscreen is the display face; it never appears in a paragraph. Literata is the body face; it never appears in a control label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Nameplate Rule",
+        "body": "The wordmark is the largest type on the page and is not a heading. It may sit at 96–232px while the display headline stays at 40–96px; the footer stamp may go larger still.",
         "section": "typography"
       },
       {
@@ -239,11 +298,12 @@
       }
     ],
     "dos": [
-      "Do keep the palette to ink, paper, the two neutrals and the two greys; make any new mid-tone with assets/dither.svg.",
+      "Do keep the base palette to ink, paper, screen, well, graphite and slate; on the inverted field use Ink Copy and Ink Rule. Make any new mid-tone with assets/dither.svg.",
       "Do show the device as a real capture and say so in the caption. If a screen changes, recapture; do not draw one.",
       "Do give each section at most one inverted bar and let the limits section be the one large inversion.",
       "Do label synthetic demonstrations — the sample work card and the quiet-check tick — in visible text.",
-      "Do use 1px rules for grouping and 2px only for section heads; keep the 7px tile radius for the device alone.",
+      "Do use 1px rules for grouping and 2px only for section heads, the bar and the lightbox; keep the 7px tile radius for the device alone.",
+      "Do use the authored 24px SVG sprite in one 1.8px stroke (2.2px for the AO3 marks, 20px for the bar arrow, 12–9px inline); every arrow is drawn, never typed.",
       "Do stop the ASCII sweep and the refresh under reduced motion, and keep the page readable without JavaScript."
     ],
     "donts": [
@@ -251,8 +311,10 @@
       "Don't add shadows, offset block shadows, rounded buttons, pills, chips, or one-sided accent bars.",
       "Don't use a kicker or eyebrow above a heading; the heading and the rule carry it.",
       "Don't build the feature section as equal icon cards, a hero-metric row, or a centred headline stack.",
-      "Don't use a system display face, an icon font, emoji, or a Unicode glyph as an icon. Icons are authored SVG in one 1.8px stroke (2.2px for the AO3 marks); the tag-row plus and the typographic arrows are text, not the icon system.",
+      "Don't use a system display face, an icon font, emoji, or a Unicode glyph as an icon. The tag row's +/− is a text control; every arrow is authored SVG.",
       "Don't put the ASCII field behind paragraph text or let it run without pausing.",
+      "Don't set functional text below 11px. The 9.5px mobile rule list is the current exception to repair, not a licence to go smaller.",
+      "Don't use graphite or slate on ink; both fail contrast. Use Ink Copy and Ink Rule.",
       "Don't add analytics, third-party fonts, a newsletter, a cookie banner, or a live AO3 request. The page is static and anonymous."
     ]
   }

@@ -22,8 +22,8 @@ download the current release, install it in four steps, and trust it enough to
 sign in or save a work. It is static front-end only: no build server, no
 account, no tracking.
 
-Success is a reader who either downloads v1.9.1 or leaves knowing exactly why
-KO3 is not for them, without a claim the plugin cannot keep.
+Success is a reader who either downloads the current release or leaves knowing
+exactly why KO3 is not for them, without a claim the plugin cannot keep.
 
 ## Positioning
 
@@ -36,14 +36,18 @@ kudos, bookmark, subscribe and Marked for Later.
 
 ## Evidence on Hand
 
-- Version 1.9.1, released 28 November 2026; zip `ao3.koplugin-1.9.1.zip`,
-  2,855,717 bytes; SHA-256 `b5f9ec49…f201b316`.
+- Version 1.9.2, released 28 November 2026; zip `ao3.koplugin-1.9.2.zip`,
+  2,855,914 bytes; SHA-256 `39b881df…16b3b3`.
 - 77,535 fandoms across 10 media categories in the shipped index.
-- 551 offline tests named in the v1.9.1 release notes.
+- 552 offline tests passing in the v1.9.2 tree.
 - Twelve real 600 × 800 captures from KOReader's emulator, already used in the
   plugin's README.
 - The plugin's own DESIGN.md, `screenshots/`, `docs/` and AGPL-3.0 licence.
 - No analytics, no external service, no invented testimonials or star counts.
+
+The page reads the latest stable release manifest at deploy and rewrites its
+version, zip name and size; this evidence is the 1.9.2 snapshot behind those
+values.
 
 ## Brand Commitments
 
